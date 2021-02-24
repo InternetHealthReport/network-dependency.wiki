@@ -1,0 +1,25 @@
+# Stats / Filters
+
+Each time the `traceroute_to_bgp.py` script is executed, an entry in the corresponding stats topic (e.g., `ihr_bgp_traceroutev4_stats`) is created. The following data points are recorded:
+* `start`: Start timestamp of converted traceroutes.
+* `stop`: Stop timestamp (exclusive) of converted traceroutes.
+* `msm_ids`: List of requested measurement ids or `None` if no filter was applied.
+* `target_asn`: Requested AS number or `None` if no filter was applied.
+* `stats`:
+  * `total`: Total number of input traceroutes after `msm_ids` and `target_asn` filters were applied.
+  * `no_dst_addr`: Number of traceroutes with missing (or empty) destination address (`dst_addr`) field.
+  * `no_dst_asn`: Number of traceroutes were AS lookup for the destination address failed.
+  * `no_prefix`: Number of traceroutes were prefix lookup for the destination address failed.
+  * `no_from`: Number of traceroutes with missing (or empty) probe address (`from`) field.
+  * `no_peer_asn`: Number of traceroutes were AS lookup for the probe address failed.
+  * `accepted`: Number of "valid" traceroutes (i.e., remainder after all of the above `no_*` fields are subtracted from `total`).
+  * `dnf`: Number of traceroutes which did not reach their target.
+  * `single_as`: Number of traceroutes which would result in an AS path with length 1.
+  * `used`: Number of traceroutes which are actually used for the hegemony calculation (`dnf` and `single_as` subtracted from `accepted`).
+  * `start_as_missing`: Number of traceroutes where the start AS (i.e., the AS of the probe) was not present as a hop and was added by the script.
+  * `end_as_missing`: Number of traceroutes where the end AS (i.e., the AS of the destination) was not present as a hop and was added by the script.
+  * `ixp_in_path`: Number of traceroutes which contain an IXP.
+
+The stats are recorded on a first-match basis (in the order specified above), e.g., if a traceroute has a missing destination address, which would automatically lead to a failed destination AS lookup, it only counts towards the `no_dst_addr` statistic.
+
+For more information about some of the fields take a look at the [RIPE Atlas documentation](https://beta-docs.atlas.ripe.net/apis/measurement-results/msm-results-reference.html).
