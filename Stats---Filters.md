@@ -14,11 +14,13 @@ Each time the `traceroute_to_bgp.py` script is executed, an entry in the corresp
   * `no_peer_asn`: Number of traceroutes were AS lookup for the probe address failed.
   * `accepted`: Number of "valid" traceroutes (i.e., remainder after all of the above `no_*` fields are subtracted from `total`).
   * `dnf`: Number of traceroutes which did not reach their target.
+  * `empty_path`: Number of traceroutes which result in an empty path, i.e., we can not resolve any of the hops to an AS number.
   * `single_as`: Number of traceroutes which would result in an AS path with length 1.
   * `used`: Number of traceroutes which are actually used for the hegemony calculation (`dnf` and `single_as` subtracted from `accepted`).
   * `start_as_missing`: Number of traceroutes where the start AS (i.e., the AS of the probe) was not present as a hop and was added by the script.
   * `end_as_missing`: Number of traceroutes where the end AS (i.e., the AS of the destination) was not present as a hop and was added by the script.
   * `ixp_in_path`: Number of traceroutes which contain an IXP.
+  * `scopes`: Set of target ASs contained in the requested traceroutes.
 
 The stats are recorded on a first-match basis (in the order specified above), e.g., if a traceroute has a missing destination address, which would automatically lead to a failed destination AS lookup, it only counts towards the `no_dst_addr` statistic.
 
