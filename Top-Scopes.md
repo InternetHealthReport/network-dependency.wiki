@@ -13,4 +13,17 @@ The following table shows the top scopes in terms of coverage by probes as measu
 |  7155 | 2486 |   2543 | 2583 |
 | 22773 | 2421 |   2468 | 2525 |
 +-------+------+--------+------+
+
++-------+-------------------------------------------------+---------------+
+|  AS   |                      Name                       | IPv4 Prefixes |
++-------+-------------------------------------------------+---------------+
+|  8151 | Uninet S.A. de C.V.                             |          8597 |
+| 12479 | UNI2-AS - Orange Espagne SA                     |          6602 |
+|  7545 | TPG-INTERNET-AP TPG Telecom Limited             |          5791 |
+| 16509 | AMAZON-02                                       |          5232 |
+|  9808 | CMNET-GD Guangdong Mobile Communication Co.Ltd. |          8133 |
+| 11492 | CABLEONE                                        |          4806 |
+|  7155 | VIASAT-SP-BACKBONE                              |          4027 |
+| 22773 | ASN-CXA-ALL-CCI-22773-RDC                       |          3936 |
++-------+-------------------------------------------------+---------------+
 ````
