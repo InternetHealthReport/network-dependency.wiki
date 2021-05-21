@@ -1,4 +1,4 @@
-The top scopes in terms of coverage by probes as measured for the timespan 2021-05-01 to 2021-05-18:
+The following table shows the top scopes in terms of coverage by probes as measured for the timespan 2021-05-01 to 2021-05-18.
 
 ````
 +-------+------+--------+------+
@@ -12,8 +12,5 @@ The top scopes in terms of coverage by probes as measured for the timespan 2021-
 | 11492 | 2694 |   2723 | 2758 |
 |  7155 | 2486 |   2543 | 2583 |
 | 22773 | 2421 |   2468 | 2525 |
-| 20940 | 2375 |   2434 | 2487 |
-| 10620 | 2363 |   2400 | 2427 |
-| 16625 | 2381 |   2381 | 2381 |
 +-------+------+--------+------+
 ````
