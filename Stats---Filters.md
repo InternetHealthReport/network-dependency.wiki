@@ -15,10 +15,11 @@ Each time the `traceroute_to_bgp.py` script is executed, an entry in the corresp
   * `duplicate`: Number of traceroutes where the (probe address, destination prefix) pair was already present in an earlier traceroute within the specified time interval.
   * `changed_ip`: Number of probes which changed their address within the specified time interval.
   * `accepted`: Number of "valid" traceroutes, i.e., remainder after all of the above fields (except `changed_ip`) are subtracted from `total`.
-  * `dnf`: Number of traceroutes which did not reach their target.
+  * `dnf`: Number of traceroutes which did not reach their target due to some critical error (e.g., packet send failed).
   * `empty_path`: Number of traceroutes which result in an empty path, i.e., we can not resolve any of the hops to an AS number.
   * `single_as`: Number of traceroutes which would result in an AS path with length 1.
   * `used`: Number of traceroutes which are actually used for the hegemony calculation (`dnf`, `empty_path`, and `single_as` subtracted from `accepted`).
+  * `too_many_hops`: Number of traceroutes which did not reach their target due to too many hops, e.g., if the target does not reply. These traceroutes are not discarded, since not reaching the actual target is the normal case for many traceroutes.
   * `start_as_missing`: Number of traceroutes where the start AS (i.e., the AS of the probe) was not present as a hop and was added by the script.
   * `end_as_missing`: Number of traceroutes where the end AS (i.e., the AS of the destination) was not present as a hop and was added by the script.
   * `ixp_in_path`: Number of traceroutes which contain an IXP.
