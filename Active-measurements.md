@@ -156,4 +156,111 @@ All time ranges are `[start, end)` so the end time is excluded.
 
 **Output timestamp:** `XT00:00`
 
-**What:** Check if IPs that are used for transit in traceroute are used as transit to scopes as expected by BGP. Read all ASes that are `bgp_only` dependencies and get the set of transit IPs, as well as the set of scopes that depend on these ASes. Go through the IP paths (`*_ribs` topic) and if the path includes a transit IP for one of the ASes, check if the target of that path is a scope that depends on the corresponding AS. 
+**What:** Check if IPs that are used for transit in traceroute are used as transit to scopes as expected by BGP. Read all ASes that are `bgp_only` dependencies and get the set of transit IPs, as well as the set of scopes that depend on these ASes. Go through the IP paths (`*_ribs` topic) and if the path includes a transit IP for one of the ASes, check if the target of that path is a scope that depends on the corresponding AS.
+
+
+# Weekly
+
+The script description is omitted if it is the same as above.
+
+## Convert traceroute data to BGP RIBs
+
+**Script:** `traceroute_to_bgp.py`
+
+**When:** Every Monday at `XT02:00 UTC`
+
+**Range:** The last week from `(X-7)T00:00` to `XT00:00`.
+
+**Input topics:** `ihr_atlas_traceroutev4_topology`, `ihr_peeringdb_ix`, `ihr_peeringdb_netixlan`, `ip2asn`
+
+**Output topics:** `ihr_bgp_traceroutev4_topology_weekly_ribs`, `ihr_bgp_traceroutev4_topology_weekly_updates`, `ihr_bgp_traceroutev4_topology_weekly_stats`
+
+**Output timestamp:** `XT00:00`
+
+
+## Compute distribution of `*` hops
+
+**Script:** `compute_star_distribution.py`
+
+**When:** Every Monday at `XT02:00 UTC`
+
+**Range:** `XT00:00` (corresponding to `[(X-7)T00:00, XT00:00)`)
+
+**Input topic:** `ihr_bgp_traceroutev4_topology_weekly_ribs`
+
+**Output topic:** `ihr_hegemony_traceroutev4_topology_weekly_star_distribution`
+
+**Output timestamp:** `XT00:00`
+
+
+## Compute AS hegemony
+
+**Scripts:** `produce_bgp_atom.py`, `produce_bcscore.py`, `produce_hege.py` (all found [here](https://github.com/InternetHealthReport/as-hegemony))
+
+**When:** Every Monday at `XT02:00 UTC`
+
+**Range:** `XT00:00` (corresponding to `[(X-7)T00:00, XT00:00)`)
+
+**Input topics:** `ihr_bgp_traceroutev4_topology_weekly_ribs`, `ihr_bgp_traceroutev4_topology_weekly_updates`
+
+**Output topics:** `ihr_bgp_atom_traceroutev4_topology_weekly`, `ihr_bcscore_traceroutev4_topology_weekly`, `ihr_hegemony_traceroutev4_topology_weekly`
+
+**Output timestamp:** `XT00:00`
+
+
+## Classify AS dependencies
+
+**Script:** `classify_dependencies.py`
+
+**When:** Every Tuesday at `XT02:00 UTC`
+
+**Range:** `(X-1)T00:00` (corresponding to `[(X-8)T00:00, (X-1)T00:00)` for traceroute and the exact timestamp for BGP)
+
+**Input topics:** `ihr_hegemony`, `ihr_hegemony_traceroutev4_topology_weekly`
+
+**Output topic:** `ihr_hegemony_classification_weekly`
+
+**Output timestamp:** `(X-1)T00:00`
+
+
+## Filter `bgp_only`-only and `equal`-only dependencies
+
+**Script:** `check_class_visibility.py`
+
+**When:** Every Tuesday at `XT02:00 UTC`
+
+**Range:** `(X-1)T00:00` (corresponding to `[(X-8)T00:00, (X-1)T00:00)`)
+
+**Input topics:** `ihr_hegemony_classification_weekly`, `ihr_bgp_traceroutev4_topology_as_visibility`
+
+**Output topics:** `ihr_hegemony_classification_weekly_bgp_only_dependencies`, `ihr_hegemony_classification_weekly_equal_dependencies`
+
+**Output timestamp:** `(X-1)T00:00`
+
+
+## Check `ip2asn` / PeeringDB visibility
+
+**Script:** `check_ip2asn_visibility.py`
+
+**When:** Every Tuesday at `XT02:00 UTC`
+
+**Range:** `(X-1)T00:00` (corresponding to `[(X-8)T00:00, (X-1)T00:00)`)
+
+**Input topics:** `ihr_hegemony_classification_weekly_bgp_only_dependencies`, `ihr_peeringdb_ix`, `ihr_peeringdb_netixlan`, `ip2asn`
+
+**Output topic:** , `ihr_weekly_bgp_only_dependencies_ip2asn_visibility`
+
+**Output timestamp:** `(X-1)T00:00`
+
+
+## Check usage of transit IPs
+
+**When:** Every Tuesday at `XT02:00 UTC`
+
+**Range:** `(X-1)T00:00` (corresponding to `[(X-8)T00:00, (X-1)T00:00)`)
+
+**Input topics:** `ihr_bgp_traceroutev4_topology_as_visibility`, `ihr_bgp_traceroutev4_topology_weekly_ribs`, `ihr_hegemony`, `ihr_hegemony_classification_weekly_bgp_only_dependencies`
+
+**Output topic:** , `ihr_weekly_bgp_only_dependencies_transit_ips`
+
+**Output timestamp:** `(X-1)T00:00`
